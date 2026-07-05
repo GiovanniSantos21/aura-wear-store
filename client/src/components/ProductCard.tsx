@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import { ShoppingBag } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/contexts/CartContext";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { toast } from "sonner";
 import type { Product } from "@/types";
 
@@ -13,6 +14,7 @@ interface ProductCardProps {
 
 export function ProductCard({ product, index = 0 }: ProductCardProps) {
   const { addToCart } = useCart();
+  const { t } = useLanguage();
   const [selectedColor, setSelectedColor] = useState(product.colors[0]);
   const [selectedSize, setSelectedSize] = useState(product.sizes[0]);
   const [isAdding, setIsAdding] = useState(false);
@@ -58,7 +60,7 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
                 {product.category}
               </p>
               <h3 className="text-base font-display font-semibold text-foreground mt-1 line-clamp-2">
-                {product.name}
+                {t(`product.${product.id}.name`) || product.name}
               </h3>
             </div>
 
@@ -70,7 +72,7 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
             {/* Color Selector */}
             <div className="space-y-1">
               <p className="text-xs uppercase tracking-widest text-muted-foreground font-medium">
-                Color
+                {t("product.color.label")}
               </p>
               <div className="flex gap-2">
                 {product.colors.map((color) => (
@@ -85,7 +87,7 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
                         ? "border-primary scale-110"
                         : "border-border hover:border-primary/50"
                     }`}
-                    title={color}
+                    title={t(`color.${color.toLowerCase().replace(/ /g, '')}`) || color}
                     style={{
                       backgroundColor: getColorValue(color),
                     }}
@@ -97,7 +99,7 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
             {/* Size Selector */}
             <div className="space-y-1">
               <p className="text-xs uppercase tracking-widest text-muted-foreground font-medium">
-                Size
+                {t("product.size.label")}
               </p>
               <div className="flex gap-2 flex-wrap">
                 {product.sizes.slice(0, 3).map((size) => (
@@ -126,7 +128,7 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
               className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-medium transition-all duration-200"
             >
               <ShoppingBag className="w-4 h-4 mr-2" />
-              {isAdding ? "Adding..." : "Add to Cart"}
+              {isAdding ? t("product.adding.button") : t("product.addToCart.button")}
             </Button>
           </div>
         </div>

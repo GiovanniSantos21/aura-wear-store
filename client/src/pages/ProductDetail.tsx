@@ -110,7 +110,7 @@ export default function ProductDetail() {
                     {product.category}
                   </p>
                   <h1 className="font-display text-4xl font-bold text-foreground">
-                    {product.name}
+                    {t(`product.${product.id}.name`) || product.name}
                   </h1>
                   <p className="text-2xl font-semibold text-primary">
                     ${product.price.toFixed(2)}
@@ -119,14 +119,14 @@ export default function ProductDetail() {
 
                 {/* Description */}
                 <p className="text-lg text-muted-foreground leading-relaxed">
-                  {product.description}
+                  {t(`product.${product.id}.description`) || product.description}
                 </p>
 
                 {/* Color Selector */}
                 <div className="space-y-4">
                   <div>
                     <p className="text-sm uppercase tracking-widest font-semibold text-foreground mb-3">
-                      {t("product.color")}: {selectedColor}
+                      {t("product.color")}: {t(`color.${selectedColor.toLowerCase().replace(/ /g, '')}`) || selectedColor}
                     </p>
                     <div className="flex gap-3">
                       {product.colors.map((color) => (

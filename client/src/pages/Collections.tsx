@@ -5,6 +5,18 @@ import { ProductCard } from "@/components/ProductCard";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { products, categories } from "@/data/products";
 
+function getCategoryTranslation(category: string, t: (key: string) => string): string {
+  const categoryMap: Record<string, string> = {
+    All: "category.all",
+    Shirts: "category.shirts",
+    Trousers: "category.trousers",
+    Coats: "category.coats",
+    Sweaters: "category.sweaters",
+  };
+  const key = categoryMap[category];
+  return t(key);
+}
+
 export default function Collections() {
   const { t } = useLanguage();
   const [selectedCategory, setSelectedCategory] = useState("All");
@@ -50,7 +62,7 @@ export default function Collections() {
                         : "bg-white text-foreground border border-border hover:border-primary"
                     }`}
                   >
-                    {category}
+                    {getCategoryTranslation(category, t)}
                   </button>
                 ))}
               </div>

@@ -99,10 +99,10 @@ export default function Cart() {
                         {/* Product Details */}
                         <div className="flex-1 space-y-2">
                           <h3 className="font-semibold text-foreground">
-                            {product.name}
+                            {t(`product.${product.id}.name`) || product.name}
                           </h3>
                           <p className="text-sm text-muted-foreground">
-                            {t("product.color")}: {item.selectedColor} | {t("product.size")}
+                            {t("product.color")}: {t(`color.${item.selectedColor.toLowerCase().replace(/ /g, '')}`) || item.selectedColor} | {t("product.size")}
                             : {item.selectedSize}
                           </p>
                           <p className="text-lg font-semibold text-primary">

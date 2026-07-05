@@ -53,22 +53,22 @@ export function Footer() {
             <nav className="space-y-2">
               <Link href="/collections">
                 <a className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                  Collections
+                  {t("footer.collections")}
                 </a>
               </Link>
               <Link href="/collections?category=Shirts">
                 <a className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                  Shirts
+                  {t("category.shirts")}
                 </a>
               </Link>
               <Link href="/collections?category=Trousers">
                 <a className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                  Trousers
+                  {t("category.trousers")}
                 </a>
               </Link>
               <Link href="/collections?category=Coats">
                 <a className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                  Coats
+                  {t("category.coats")}
                 </a>
               </Link>
             </nav>
@@ -82,12 +82,12 @@ export function Footer() {
             <nav className="space-y-2">
               <Link href="/about">
                 <a className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                  About Us
+                  {t("nav.about")}
                 </a>
               </Link>
               <Link href="/contact">
                 <a className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                  Contact
+                  {t("nav.contact")}
                 </a>
               </Link>
               <a
