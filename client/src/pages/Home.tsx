@@ -4,9 +4,11 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ProductCard } from "@/components/ProductCard";
 import { Button } from "@/components/ui/button";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { products, categories } from "@/data/products";
 
 export default function Home() {
+  const { t } = useLanguage();
   const [selectedCategory, setSelectedCategory] = useState("All");
 
   const filteredProducts =
@@ -32,11 +34,10 @@ export default function Home() {
           {/* Hero Content */}
           <div className="relative z-10 container max-w-2xl text-white space-y-6 animate-fade-in-scale">
             <h1 className="font-display text-6xl md:text-7xl font-bold leading-tight">
-              Wear What Feels Right
+              {t("hero.title")}
             </h1>
             <p className="text-lg md:text-xl font-light max-w-lg">
-              Thoughtfully designed clothing for modern living. Quality,
-              simplicity, and timeless elegance in every piece.
+              {t("hero.subtitle")}
             </p>
             <Link href="/collections">
               <a>
@@ -44,7 +45,7 @@ export default function Home() {
                   size="lg"
                   className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-base"
                 >
-                  Explore Collection
+                  {t("hero.cta")}
                 </Button>
               </a>
             </Link>
@@ -79,10 +80,10 @@ export default function Home() {
             {/* Section Header */}
             <div className="text-center space-y-4">
               <h2 className="font-display text-4xl font-bold text-foreground">
-                Our Collections
+                {t("collections.title")}
               </h2>
               <p className="text-lg text-muted-foreground">
-                Discover our carefully curated selection of timeless pieces
+                {t("collections.subtitle")}
               </p>
             </div>
 

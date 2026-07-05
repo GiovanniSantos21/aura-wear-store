@@ -1,18 +1,21 @@
 import { useState } from "react";
 import { Link } from "wouter";
-import { ShoppingBag, Menu, X } from "lucide-react";
+import { ShoppingBag, Menu, X, Globe } from "lucide-react";
 import { useCart } from "@/contexts/CartContext";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { Button } from "@/components/ui/button";
 
 export function Header() {
   const { cartItemCount } = useCart();
+  const { language, setLanguage, t } = useLanguage();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [languageMenuOpen, setLanguageMenuOpen] = useState(false);
 
   const navItems = [
-    { label: "Home", href: "/" },
-    { label: "Collections", href: "/collections" },
-    { label: "About", href: "/about" },
-    { label: "Contact", href: "/contact" },
+    { label: t("nav.home"), href: "/" },
+    { label: t("nav.collections"), href: "/collections" },
+    { label: t("nav.about"), href: "/about" },
+    { label: t("nav.contact"), href: "/contact" },
   ];
 
   return (
@@ -44,13 +47,57 @@ export function Header() {
         </nav>
 
         {/* Right Actions */}
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2">
+          {/* Language Toggle */}
+          <div className="relative">
+            <button
+              onClick={() => setLanguageMenuOpen(!languageMenuOpen)}
+              className="p-2 hover:bg-secondary rounded-lg transition-colors flex items-center gap-1"
+              title="Change language"
+            >
+              <Globe className="w-5 h-5 text-foreground" />
+              <span className="text-sm font-medium text-foreground hidden sm:inline">
+                {language.toUpperCase()}
+              </span>
+            </button>
+            {languageMenuOpen && (
+              <div className="absolute right-0 mt-0 bg-white border border-border rounded-lg shadow-lg z-50">
+                <button
+                  onClick={() => {
+                    setLanguage("en");
+                    setLanguageMenuOpen(false);
+                  }}
+                  className={`block w-full text-left px-4 py-2 text-sm ${
+                    language === "en"
+                      ? "bg-primary text-primary-foreground"
+                      : "text-foreground hover:bg-secondary"
+                  }`}
+                >
+                  English
+                </button>
+                <button
+                  onClick={() => {
+                    setLanguage("pt");
+                    setLanguageMenuOpen(false);
+                  }}
+                  className={`block w-full text-left px-4 py-2 text-sm ${
+                    language === "pt"
+                      ? "bg-primary text-primary-foreground"
+                      : "text-foreground hover:bg-secondary"
+                  }`}
+                >
+                  Português
+                </button>
+              </div>
+            )}
+          </div>
+
           {/* Cart Icon */}
           <Link href="/cart">
-            <a className="relative p-2 hover:bg-secondary rounded-lg transition-colors">
+            <a className="relative inline-flex items-center justify-center w-10 h-10 hover:bg-secondary rounded-lg transition-colors duration-200">
               <ShoppingBag className="w-5 h-5 text-foreground" />
               {cartItemCount > 0 && (
-                <span className="absolute top-1 right-1 bg-primary text-primary-foreground text-xs font-semibold rounded-full w-5 h-5 flex items-center justify-center">
+                <span className="absolute top-0 right-0 bg-primary text-primary-foreground text-xs font-semibold rounded-full w-5 h-5 flex items-center justify-center transform translate-x-1 -translate-y-1">
                   {cartItemCount}
                 </span>
               )}
