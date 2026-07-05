@@ -2,9 +2,11 @@ import { useState } from "react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ProductCard } from "@/components/ProductCard";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { products, categories } from "@/data/products";
 
 export default function Collections() {
+  const { t } = useLanguage();
   const [selectedCategory, setSelectedCategory] = useState("All");
 
   const filteredProducts =
@@ -21,11 +23,10 @@ export default function Collections() {
         <section className="bg-white border-b border-border py-12">
           <div className="container space-y-4">
             <h1 className="font-display text-5xl font-bold text-foreground">
-              Collections
+              {t("collections.title")}
             </h1>
             <p className="text-lg text-muted-foreground max-w-2xl">
-              Explore our complete range of thoughtfully designed clothing,
-              carefully selected for quality and timeless style.
+              {t("collections.subtitle")}
             </p>
           </div>
         </section>
@@ -36,7 +37,7 @@ export default function Collections() {
             {/* Category Filter */}
             <div className="space-y-4">
               <h3 className="font-display font-semibold text-foreground">
-                Filter by Category
+                {t("collections.filter")}
               </h3>
               <div className="flex gap-3 flex-wrap">
                 {categories.map((category) => (
@@ -57,7 +58,7 @@ export default function Collections() {
 
             {/* Results Count */}
             <div className="text-sm text-muted-foreground">
-              Showing {filteredProducts.length} items
+              {t("collections.showing")} {filteredProducts.length} {t("collections.items")}
             </div>
 
             {/* Products Grid */}
@@ -71,7 +72,7 @@ export default function Collections() {
             {filteredProducts.length === 0 && (
               <div className="text-center py-12">
                 <p className="text-lg text-muted-foreground">
-                  No products found in this category.
+                  {t("collections.empty")}
                 </p>
               </div>
             )}

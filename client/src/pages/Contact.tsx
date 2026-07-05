@@ -3,10 +3,12 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { toast } from "sonner";
-import { Mail, Phone, MapPin } from "lucide-react";
+import { Mail, Phone, MapPin, Clock } from "lucide-react";
 
 export default function Contact() {
+  const { t } = useLanguage();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -27,8 +29,8 @@ export default function Contact() {
     setIsSubmitting(true);
 
     setTimeout(() => {
-      toast.success("Message sent!", {
-        description: "Thank you for contacting us. We will get back to you soon.",
+      toast.success(t("contact.messageSent"), {
+        description: t("contact.messageResponse"),
       });
       setFormData({ name: "", email: "", subject: "", message: "" });
       setIsSubmitting(false);
@@ -44,11 +46,10 @@ export default function Contact() {
         <section className="bg-white border-b border-border py-16">
           <div className="container max-w-3xl space-y-4">
             <h1 className="font-display text-5xl font-bold text-foreground">
-              Get in Touch
+              {t("contact.title")}
             </h1>
             <p className="text-xl text-muted-foreground">
-              We would love to hear from you. Send us a message and we will
-              respond as soon as possible.
+              {t("contact.subtitle")}
             </p>
           </div>
         </section>
@@ -62,7 +63,7 @@ export default function Contact() {
                 <div className="flex items-center gap-3">
                   <Mail className="w-5 h-5 text-primary" />
                   <h3 className="font-display font-semibold text-foreground">
-                    Email
+                    {t("contact.email")}
                   </h3>
                 </div>
                 <p className="text-muted-foreground">hello@aurawear.com</p>
@@ -72,7 +73,7 @@ export default function Contact() {
                 <div className="flex items-center gap-3">
                   <Phone className="w-5 h-5 text-primary" />
                   <h3 className="font-display font-semibold text-foreground">
-                    Phone
+                    {t("contact.phone")}
                   </h3>
                 </div>
                 <p className="text-muted-foreground">+1 (555) 123-4567</p>
@@ -82,26 +83,27 @@ export default function Contact() {
                 <div className="flex items-center gap-3">
                   <MapPin className="w-5 h-5 text-primary" />
                   <h3 className="font-display font-semibold text-foreground">
-                    Address
+                    {t("contact.address")}
                   </h3>
                 </div>
                 <p className="text-muted-foreground">
                   123 Design Street
                   <br />
                   New York, NY 10001
-                  <br />
-                  United States
                 </p>
               </div>
 
               <div className="space-y-3">
-                <h3 className="font-display font-semibold text-foreground">
-                  Hours
-                </h3>
+                <div className="flex items-center gap-3">
+                  <Clock className="w-5 h-5 text-primary" />
+                  <h3 className="font-display font-semibold text-foreground">
+                    {t("contact.hours")}
+                  </h3>
+                </div>
                 <p className="text-muted-foreground">
-                  Monday - Friday: 9am - 6pm EST
+                  Monday - Friday: 9am - 6pm
                   <br />
-                  Saturday: 10am - 4pm EST
+                  Saturday: 10am - 4pm
                   <br />
                   Sunday: Closed
                 </p>
@@ -111,73 +113,75 @@ export default function Contact() {
             {/* Contact Form */}
             <form
               onSubmit={handleSubmit}
-              className="md:col-span-2 bg-white rounded-lg border border-border p-8 space-y-6"
+              className="md:col-span-2 space-y-6 bg-white p-8 rounded-lg border border-border"
             >
               <div className="space-y-2">
-                <label htmlFor="name" className="text-sm font-semibold text-foreground">
-                  Name
+                <label className="text-sm font-semibold text-foreground">
+                  {t("contact.name")}
                 </label>
                 <Input
-                  id="name"
+                  type="text"
                   name="name"
+                  placeholder={t("contact.namePlaceholder")}
                   value={formData.name}
                   onChange={handleChange}
-                  placeholder="Your name"
                   required
+                  className="w-full"
                 />
               </div>
 
               <div className="space-y-2">
-                <label htmlFor="email" className="text-sm font-semibold text-foreground">
-                  Email
+                <label className="text-sm font-semibold text-foreground">
+                  {t("contact.email")}
                 </label>
                 <Input
-                  id="email"
-                  name="email"
                   type="email"
+                  name="email"
+                  placeholder={t("contact.emailPlaceholder")}
                   value={formData.email}
                   onChange={handleChange}
-                  placeholder="your@email.com"
                   required
+                  className="w-full"
                 />
               </div>
 
               <div className="space-y-2">
-                <label htmlFor="subject" className="text-sm font-semibold text-foreground">
-                  Subject
+                <label className="text-sm font-semibold text-foreground">
+                  {t("contact.subject")}
                 </label>
                 <Input
-                  id="subject"
+                  type="text"
                   name="subject"
+                  placeholder={t("contact.subjectPlaceholder")}
                   value={formData.subject}
                   onChange={handleChange}
-                  placeholder="How can we help?"
                   required
+                  className="w-full"
                 />
               </div>
 
               <div className="space-y-2">
-                <label htmlFor="message" className="text-sm font-semibold text-foreground">
-                  Message
+                <label className="text-sm font-semibold text-foreground">
+                  {t("contact.message")}
                 </label>
                 <textarea
-                  id="message"
                   name="message"
+                  placeholder={t("contact.messagePlaceholder")}
                   value={formData.message}
                   onChange={handleChange}
-                  placeholder="Your message..."
-                  rows={6}
-                  className="w-full px-4 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary resize-none"
                   required
+                  rows={6}
+                  className="w-full px-3 py-2 border border-border rounded-md bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary"
                 />
               </div>
 
               <Button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-base"
+                size="lg"
+                className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold"
               >
-                {isSubmitting ? "Sending..." : "Send Message"}
+                {isSubmitting ? t("contact.sending") : t("contact.send")}
               </Button>
             </form>
           </div>

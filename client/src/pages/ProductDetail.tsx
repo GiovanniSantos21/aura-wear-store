@@ -4,14 +4,30 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/contexts/CartContext";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { products } from "@/data/products";
 import { toast } from "sonner";
 import { ShoppingBag, ChevronLeft } from "lucide-react";
 import { Link } from "wouter";
 
+function getColorValue(color: string): string {
+  const colorMap: Record<string, string> = {
+    Red: "#C85A3A",
+    Beige: "#D4C5B9",
+    White: "#F5F5F5",
+    Black: "#1F1F1F",
+    Navy: "#1B3A5C",
+    Taupe: "#8B8680",
+    Cream: "#FFFDD0",
+    Green: "#7A9B6F",
+  };
+  return colorMap[color] || "#E5E5E5";
+}
+
 export default function ProductDetail() {
   const [, params] = useRoute("/product/:id");
   const { addToCart } = useCart();
+  const { t } = useLanguage();
   const [quantity, setQuantity] = useState(1);
   const [selectedColor, setSelectedColor] = useState("");
   const [selectedSize, setSelectedSize] = useState("");
@@ -25,10 +41,12 @@ export default function ProductDetail() {
         <Header />
         <main className="flex-1 container py-12">
           <div className="text-center space-y-4">
-            <h1 className="text-3xl font-display font-bold">Product not found</h1>
+            <h1 className="text-3xl font-display font-bold">
+              {t("product.notFound")}
+            </h1>
             <Link href="/collections">
               <a className="text-primary hover:underline">
-                Back to Collections
+                {t("product.backToCollections")}
               </a>
             </Link>
           </div>
@@ -46,7 +64,7 @@ export default function ProductDetail() {
     setIsAdding(true);
     setTimeout(() => {
       addToCart(product.id, quantity, selectedColor, selectedSize);
-      toast.success(`Added to your collection`, {
+      toast.success(t("cart.addedSuccess"), {
         description: `${quantity}x ${product.name} in ${selectedColor}`,
       });
       setIsAdding(false);
@@ -65,7 +83,7 @@ export default function ProductDetail() {
             <Link href="/collections">
               <a className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors">
                 <ChevronLeft className="w-4 h-4" />
-                Back to Collections
+                {t("product.backToCollections")}
               </a>
             </Link>
           </div>
@@ -108,7 +126,7 @@ export default function ProductDetail() {
                 <div className="space-y-4">
                   <div>
                     <p className="text-sm uppercase tracking-widest font-semibold text-foreground mb-3">
-                      Color: {selectedColor}
+                      {t("product.color")}: {selectedColor}
                     </p>
                     <div className="flex gap-3">
                       {product.colors.map((color) => (
@@ -134,7 +152,7 @@ export default function ProductDetail() {
                 <div className="space-y-4">
                   <div>
                     <p className="text-sm uppercase tracking-widest font-semibold text-foreground mb-3">
-                      Size: {selectedSize}
+                      {t("product.size")}: {selectedSize}
                     </p>
                     <div className="flex gap-2 flex-wrap">
                       {product.sizes.map((size) => (
@@ -158,21 +176,21 @@ export default function ProductDetail() {
                 <div className="space-y-4">
                   <div>
                     <p className="text-sm uppercase tracking-widest font-semibold text-foreground mb-3">
-                      Quantity
+                      {t("product.quantity")}
                     </p>
-                    <div className="flex items-center gap-4 w-fit">
+                    <div className="flex items-center gap-3 w-fit">
                       <button
                         onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                        className="px-4 py-2 border border-border rounded hover:bg-secondary transition-colors"
+                        className="px-3 py-2 border border-border rounded hover:bg-secondary transition-colors"
                       >
                         −
                       </button>
-                      <span className="text-lg font-semibold w-8 text-center">
+                      <span className="w-8 text-center font-semibold">
                         {quantity}
                       </span>
                       <button
                         onClick={() => setQuantity(quantity + 1)}
-                        className="px-4 py-2 border border-border rounded hover:bg-secondary transition-colors"
+                        className="px-3 py-2 border border-border rounded hover:bg-secondary transition-colors"
                       >
                         +
                       </button>
@@ -185,28 +203,28 @@ export default function ProductDetail() {
                   onClick={handleAddToCart}
                   disabled={isAdding}
                   size="lg"
-                  className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-base"
+                  className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-base h-12"
                 >
                   <ShoppingBag className="w-5 h-5 mr-2" />
-                  {isAdding ? "Adding..." : "Add to Cart"}
+                  {isAdding ? t("product.adding") : t("product.addToCart")}
                 </Button>
 
-                {/* Additional Info */}
-                <div className="border-t border-border pt-8 space-y-4">
+                {/* Info Sections */}
+                <div className="space-y-4 pt-4 border-t border-border">
                   <div>
                     <p className="text-sm font-semibold text-foreground mb-1">
-                      Shipping
+                      {t("product.shipping")}
                     </p>
                     <p className="text-sm text-muted-foreground">
-                      Free shipping on orders over $100
+                      {t("product.shippingText")}
                     </p>
                   </div>
                   <div>
                     <p className="text-sm font-semibold text-foreground mb-1">
-                      Returns
+                      {t("product.returns")}
                     </p>
                     <p className="text-sm text-muted-foreground">
-                      30-day return policy on all items
+                      {t("product.returnsText")}
                     </p>
                   </div>
                 </div>
@@ -219,20 +237,4 @@ export default function ProductDetail() {
       <Footer />
     </div>
   );
-}
-
-function getColorValue(color: string): string {
-  const colorMap: Record<string, string> = {
-    Cream: "#F8F6F3",
-    Taupe: "#E8E4E0",
-    Charcoal: "#1A1816",
-    White: "#FFFFFF",
-    Black: "#000000",
-    Sage: "#9CAF88",
-    Camel: "#C9A876",
-    Terracotta: "#C85A3A",
-    Indigo: "#4B5563",
-    "Light Wash": "#B8C5D6",
-  };
-  return colorMap[color] || "#E8E4E0";
 }

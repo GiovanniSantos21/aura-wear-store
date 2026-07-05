@@ -2,8 +2,11 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function About() {
+  const { t } = useLanguage();
+
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Header />
@@ -13,10 +16,10 @@ export default function About() {
         <section className="bg-white border-b border-border py-16">
           <div className="container max-w-3xl space-y-4">
             <h1 className="font-display text-5xl font-bold text-foreground">
-              About Aura Wear
+              {t("about.title")}
             </h1>
             <p className="text-xl text-muted-foreground">
-              Thoughtfully designed clothing for modern living
+              {t("about.subtitle")}
             </p>
           </div>
         </section>
@@ -26,103 +29,74 @@ export default function About() {
           <div className="container max-w-3xl space-y-8">
             <div className="space-y-4">
               <h2 className="font-display text-3xl font-bold text-foreground">
-                Our Story
+                {t("about.story")}
               </h2>
               <p className="text-lg text-muted-foreground leading-relaxed">
-                Aura Wear was founded with a simple belief: great clothing should
-                be accessible, sustainable, and beautifully designed. We started
-                as a small team of designers and makers who were frustrated with
-                the fast fashion industry and wanted to create something better.
+                {t("about.story.text1")}
               </p>
               <p className="text-lg text-muted-foreground leading-relaxed">
-                Every piece in our collection is carefully curated to embody
-                quality craftsmanship and timeless style. We believe in the power
-                of intentional dressing—choosing pieces that make you feel
-                confident and comfortable, pieces that last beyond a season.
+                {t("about.story.text2")}
               </p>
             </div>
 
             <div className="space-y-4">
               <h2 className="font-display text-3xl font-bold text-foreground">
-                Our Values
+                {t("about.values")}
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <h3 className="font-display font-semibold text-foreground text-lg">
-                    Quality
+                    {t("about.quality")}
                   </h3>
                   <p className="text-muted-foreground">
-                    We prioritize quality over quantity. Each piece is made with
-                    premium materials and exceptional craftsmanship.
+                    {t("about.quality.desc")}
                   </p>
                 </div>
                 <div className="space-y-2">
                   <h3 className="font-display font-semibold text-foreground text-lg">
-                    Sustainability
+                    {t("about.sustainability")}
                   </h3>
                   <p className="text-muted-foreground">
-                    We work with ethical manufacturers and use sustainable
-                    materials whenever possible.
+                    {t("about.sustainability.desc")}
                   </p>
                 </div>
                 <div className="space-y-2">
                   <h3 className="font-display font-semibold text-foreground text-lg">
-                    Simplicity
+                    {t("about.simplicity")}
                   </h3>
                   <p className="text-muted-foreground">
-                    Timeless designs that transcend trends. Pieces that work
-                    together to create a cohesive wardrobe.
+                    {t("about.simplicity.desc")}
                   </p>
                 </div>
                 <div className="space-y-2">
                   <h3 className="font-display font-semibold text-foreground text-lg">
-                    Accessibility
+                    {t("about.accessibility")}
                   </h3>
                   <p className="text-muted-foreground">
-                    Premium quality should be accessible. We believe in fair
-                    pricing and transparent practices.
+                    {t("about.accessibility.desc")}
                   </p>
                 </div>
               </div>
             </div>
 
-            <div className="space-y-4">
+            <div className="space-y-4 border-t border-border pt-8">
               <h2 className="font-display text-3xl font-bold text-foreground">
-                Our Process
+                {t("about.process")}
               </h2>
               <p className="text-lg text-muted-foreground leading-relaxed">
-                From concept to production, we maintain strict standards. Our
-                design team spends months researching trends, materials, and
-                customer feedback. We work closely with our manufacturers to
-                ensure every detail meets our expectations. Before any piece
-                reaches you, it passes through rigorous quality checks.
+                {t("about.process.text")}
               </p>
             </div>
-          </div>
-        </section>
 
-        {/* CTA Section */}
-        <section className="py-20 bg-white border-t border-border">
-          <div className="container max-w-2xl text-center space-y-8">
-            <div className="space-y-4">
-              <h2 className="font-display text-4xl font-bold text-foreground">
-                Join Our Community
-              </h2>
-              <p className="text-lg text-muted-foreground">
-                Discover how Aura Wear can transform your wardrobe with
-                thoughtfully designed pieces.
-              </p>
+            <div className="pt-8">
+              <Link href="/collections">
+                <a>
+                  <Button className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold">
+                    {t("about.cta")}
+                  </Button>
+                </a>
+              </Link>
             </div>
-            <Link href="/collections">
-              <a>
-                <Button
-                  size="lg"
-                  className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-base"
-                >
-                  Explore Collection
-                </Button>
-              </a>
-            </Link>
           </div>
         </section>
       </main>

@@ -98,6 +98,13 @@ const translations: Record<Language, Record<string, string>> = {
     "footer.newsletterText":
       "Subscribe for exclusive offers and new arrivals.",
     "footer.copyright": "© 2024 Aura Wear. All rights reserved.",
+    "footer.newsletterSuccess": "Welcome to our newsletter!",
+    "footer.newsletterCheck": "Check your email for exclusive offers.",
+    "contact.messageSent": "Message sent!",
+    "contact.messageResponse": "Thank you for contacting us. We will get back to you soon.",
+    "cart.addedSuccess": "Added to your collection",
+    "cart.orderPlaced": "Order placed successfully!",
+    "product.notFound": "Product not found",
   },
   pt: {
     "nav.home": "Início",
@@ -189,6 +196,13 @@ const translations: Record<Language, Record<string, string>> = {
     "footer.newsletterText":
       "Inscreva-se para ofertas exclusivas e novos lançamentos.",
     "footer.copyright": "© 2024 Aura Wear. Todos os direitos reservados.",
+    "footer.newsletterSuccess": "Bem-vindo ao nosso boletim!",
+    "footer.newsletterCheck": "Verifique seu e-mail para ofertas exclusivas.",
+    "contact.messageSent": "Mensagem enviada!",
+    "contact.messageResponse": "Obrigado por entrar em contato. Retornaremos em breve.",
+    "cart.addedSuccess": "Adicionado à sua coleção",
+    "cart.orderPlaced": "Pedido realizado com sucesso!",
+    "product.notFound": "Produto não encontrado",
   },
 };
 

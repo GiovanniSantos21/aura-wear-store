@@ -3,9 +3,11 @@ import { Link } from "wouter";
 import { Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { toast } from "sonner";
 
 export function Footer() {
+  const { t } = useLanguage();
   const [email, setEmail] = useState("");
   const [isSubscribing, setIsSubscribing] = useState(false);
 
@@ -15,8 +17,8 @@ export function Footer() {
 
     setIsSubscribing(true);
     setTimeout(() => {
-      toast.success("Welcome to our newsletter!", {
-        description: "Check your email for exclusive offers.",
+      toast.success(t("footer.newsletterSuccess"), {
+        description: t("footer.newsletterCheck"),
       });
       setEmail("");
       setIsSubscribing(false);
@@ -41,14 +43,13 @@ export function Footer() {
               </span>
             </div>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Thoughtfully designed clothing for modern living. Quality,
-              simplicity, and timeless elegance.
+              {t("footer.description")}
             </p>
           </div>
 
           {/* Shop */}
           <div className="space-y-4">
-            <h4 className="font-display font-semibold text-foreground">Shop</h4>
+            <h4 className="font-display font-semibold text-foreground">{t("footer.shop")}</h4>
             <nav className="space-y-2">
               <Link href="/collections">
                 <a className="text-sm text-muted-foreground hover:text-primary transition-colors">
@@ -76,7 +77,7 @@ export function Footer() {
           {/* Company */}
           <div className="space-y-4">
             <h4 className="font-display font-semibold text-foreground">
-              Company
+              {t("footer.company")}
             </h4>
             <nav className="space-y-2">
               <Link href="/about">
@@ -107,10 +108,10 @@ export function Footer() {
           {/* Newsletter */}
           <div className="space-y-4">
             <h4 className="font-display font-semibold text-foreground">
-              Newsletter
+              {t("footer.newsletter")}
             </h4>
             <p className="text-sm text-muted-foreground">
-              Subscribe for exclusive offers and new arrivals.
+              {t("footer.newsletterText")}
             </p>
             <form onSubmit={handleNewsletterSubmit} className="space-y-2">
               <div className="flex gap-2">
@@ -140,7 +141,7 @@ export function Footer() {
 
         {/* Bottom */}
         <div className="flex flex-col md:flex-row items-center justify-between text-sm text-muted-foreground">
-          <p>&copy; 2024 Aura Wear. All rights reserved.</p>
+          <p>{t("footer.copyright")}</p>
           <div className="flex gap-6 mt-4 md:mt-0">
             <a href="#" className="hover:text-primary transition-colors">
               Instagram

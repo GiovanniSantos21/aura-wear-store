@@ -2,6 +2,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/contexts/CartContext";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { products } from "@/data/products";
 import { Link } from "wouter";
 import { Trash2, ArrowRight } from "lucide-react";
@@ -10,6 +11,7 @@ import { useState } from "react";
 
 export default function Cart() {
   const { cart, removeFromCart, updateQuantity, clearCart } = useCart();
+  const { t } = useLanguage();
   const [isCheckingOut, setIsCheckingOut] = useState(false);
 
   const getProductDetails = (productId: string) => {
@@ -26,8 +28,8 @@ export default function Cart() {
   const handleCheckout = () => {
     setIsCheckingOut(true);
     setTimeout(() => {
-      toast.success("Order placed successfully!", {
-        description: "Thank you for your purchase. This is a demo store.",
+      toast.success(t("cart.orderPlaced"), {
+        description: t("cart.demoNotice"),
       });
       clearCart();
       setIsCheckingOut(false);
@@ -46,7 +48,7 @@ export default function Cart() {
         <section className="bg-white border-b border-border py-12">
           <div className="container">
             <h1 className="font-display text-5xl font-bold text-foreground">
-              Your Cart
+              {t("cart.title")}
             </h1>
           </div>
         </section>
@@ -58,16 +60,16 @@ export default function Cart() {
               <div className="text-center py-20 space-y-6">
                 <div className="space-y-2">
                   <h2 className="text-3xl font-display font-bold text-foreground">
-                    Your cart is empty
+                    {t("cart.empty")}
                   </h2>
                   <p className="text-lg text-muted-foreground">
-                    Start shopping to add items to your collection
+                    {t("cart.emptyText")}
                   </p>
                 </div>
                 <Link href="/collections">
                   <a>
                     <Button className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold">
-                      Continue Shopping
+                      {t("cart.continueShopping")}
                     </Button>
                   </a>
                 </Link>
@@ -83,10 +85,10 @@ export default function Cart() {
                     return (
                       <div
                         key={`${item.productId}-${item.selectedColor}-${item.selectedSize}-${index}`}
-                        className="bg-white rounded-lg border border-border p-6 flex gap-6"
+                        className="flex gap-4 p-4 bg-white border border-border rounded-lg hover:shadow-sm transition-shadow"
                       >
                         {/* Product Image */}
-                        <div className="w-24 h-24 bg-secondary rounded-lg overflow-hidden flex-shrink-0">
+                        <div className="w-24 h-24 bg-secondary rounded overflow-hidden flex-shrink-0">
                           <img
                             src={product.image}
                             alt={product.name}
@@ -96,32 +98,33 @@ export default function Cart() {
 
                         {/* Product Details */}
                         <div className="flex-1 space-y-2">
-                          <h3 className="font-display font-semibold text-foreground">
+                          <h3 className="font-semibold text-foreground">
                             {product.name}
                           </h3>
                           <p className="text-sm text-muted-foreground">
-                            Color: {item.selectedColor} • Size: {item.selectedSize}
+                            {t("product.color")}: {item.selectedColor} | {t("product.size")}
+                            : {item.selectedSize}
                           </p>
                           <p className="text-lg font-semibold text-primary">
                             ${(product.price * item.quantity).toFixed(2)}
                           </p>
 
                           {/* Quantity Controls */}
-                          <div className="flex items-center gap-3 pt-2">
+                          <div className="flex items-center gap-2 w-fit">
                             <button
                               onClick={() =>
                                 updateQuantity(
                                   item.productId,
-                                  item.quantity - 1,
+                                  Math.max(1, item.quantity - 1),
                                   item.selectedColor,
                                   item.selectedSize
                                 )
                               }
-                              className="px-2 py-1 border border-border rounded hover:bg-secondary transition-colors"
+                              className="px-2 py-1 border border-border rounded hover:bg-secondary transition-colors text-sm"
                             >
                               −
                             </button>
-                            <span className="w-8 text-center font-medium">
+                            <span className="w-6 text-center text-sm font-medium">
                               {item.quantity}
                             </span>
                             <button
@@ -133,7 +136,7 @@ export default function Cart() {
                                   item.selectedSize
                                 )
                               }
-                              className="px-2 py-1 border border-border rounded hover:bg-secondary transition-colors"
+                              className="px-2 py-1 border border-border rounded hover:bg-secondary transition-colors text-sm"
                             >
                               +
                             </button>
@@ -149,7 +152,7 @@ export default function Cart() {
                               item.selectedSize
                             )
                           }
-                          className="text-muted-foreground hover:text-destructive transition-colors"
+                          className="text-destructive hover:bg-destructive/10 p-2 rounded transition-colors"
                         >
                           <Trash2 className="w-5 h-5" />
                         </button>
@@ -160,64 +163,64 @@ export default function Cart() {
 
                 {/* Order Summary */}
                 <div className="lg:col-span-1">
-                  <div className="bg-white rounded-lg border border-border p-6 space-y-6 sticky top-24">
-                    <h2 className="font-display font-bold text-foreground text-lg">
-                      Order Summary
-                    </h2>
+                  <div className="bg-white border border-border rounded-lg p-6 space-y-4 sticky top-24">
+                    <h3 className="font-display font-semibold text-lg text-foreground">
+                      {t("cart.orderSummary")}
+                    </h3>
 
-                    {/* Summary Details */}
-                    <div className="space-y-3 border-b border-border pb-4">
+                    <div className="space-y-3 border-t border-border pt-4">
                       <div className="flex justify-between text-sm">
                         <span className="text-muted-foreground">
-                          Subtotal ({itemCount} items)
+                          {itemCount} {t("cart.items")}
                         </span>
                         <span className="font-medium text-foreground">
                           ${total.toFixed(2)}
                         </span>
                       </div>
+
                       <div className="flex justify-between text-sm">
-                        <span className="text-muted-foreground">Shipping</span>
-                        <span className="font-medium text-primary">Free</span>
+                        <span className="text-muted-foreground">
+                          {t("cart.shipping")}
+                        </span>
+                        <span className="font-medium text-foreground">
+                          {total > 100 ? t("cart.free") : "$10.00"}
+                        </span>
                       </div>
+
                       <div className="flex justify-between text-sm">
-                        <span className="text-muted-foreground">Tax</span>
+                        <span className="text-muted-foreground">
+                          {t("cart.tax")}
+                        </span>
                         <span className="font-medium text-foreground">
                           ${(total * 0.1).toFixed(2)}
                         </span>
                       </div>
                     </div>
 
-                    {/* Total */}
-                    <div className="flex justify-between items-center">
-                      <span className="font-display font-bold text-foreground">
-                        Total
+                    <div className="border-t border-border pt-4 flex justify-between">
+                      <span className="font-semibold text-foreground">
+                        {t("cart.total")}
                       </span>
-                      <span className="text-2xl font-bold text-primary">
-                        ${(total * 1.1).toFixed(2)}
+                      <span className="text-xl font-bold text-primary">
+                        ${(total * 1.1 + (total > 100 ? 0 : 10)).toFixed(2)}
                       </span>
                     </div>
 
-                    {/* Checkout Button */}
                     <Button
                       onClick={handleCheckout}
                       disabled={isCheckingOut}
-                      className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-base"
+                      size="lg"
+                      className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold"
                     >
-                      {isCheckingOut ? "Processing..." : "Complete Order"}
+                      {isCheckingOut
+                        ? t("cart.processing")
+                        : t("cart.checkout")}
                       <ArrowRight className="w-4 h-4 ml-2" />
                     </Button>
 
-                    {/* Demo Notice */}
-                    <p className="text-xs text-muted-foreground text-center bg-secondary/50 p-3 rounded">
-                      This is a demo store. No actual payment will be processed.
+                    <p className="text-xs text-muted-foreground text-center pt-2">
+                      {t("cart.demoNotice")}
                     </p>
-
-                    {/* Continue Shopping */}
-                    <Link href="/collections">
-                      <a className="block text-center text-sm text-primary hover:underline">
-                        Continue Shopping
-                      </a>
-                    </Link>
                   </div>
                 </div>
               </div>
