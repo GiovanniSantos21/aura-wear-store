@@ -12,8 +12,9 @@ import ProductDetail from "./pages/ProductDetail";
 import Cart from "./pages/Cart";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
-
+import FileManager from "./pages/FileManager";
 function Router() {
+  // make sure to consider if you need authentication for certain routes
   return (
     <Switch>
       <Route path="/" component={Home} />
@@ -22,6 +23,7 @@ function Router() {
       <Route path="/cart" component={Cart} />
       <Route path="/about" component={About} />
       <Route path="/contact" component={Contact} />
+      <Route path="/files" component={FileManager} />
       <Route path="/404" component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />

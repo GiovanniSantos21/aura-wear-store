@@ -16,6 +16,7 @@ export function Header() {
     { label: t("nav.collections"), href: "/collections" },
     { label: t("nav.about"), href: "/about" },
     { label: t("nav.contact"), href: "/contact" },
+    { label: "Files", href: "/files" },
   ];
 
   return (
